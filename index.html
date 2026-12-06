@@ -1,85 +1,156 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
+    <meta name="description" content="Personal portfolio of a Computer Science Engineering student.">
+    <title>My Portfolio | Developer</title>
 
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            scroll-behavior: smooth;
         }
 
         body {
             font-family: Arial, sans-serif;
-            background: #f4f4f4;
-            color: #222;
+            background: #0b0b14;
+            color: #f5f5f5;
+            line-height: 1.7;
         }
 
         header {
-            background: #14213d;
-            color: white;
-            padding: 20px;
-            text-align: center;
+            padding: 20px 8%;
+            background: #11111f;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: #a78bfa;
+            font-size: 24px;
+            font-weight: bold;
         }
 
         nav {
-            background: #222;
-            padding: 15px;
-            text-align: center;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
         }
 
         nav a {
             color: white;
             text-decoration: none;
-            margin: 15px;
+        }
+
+        nav a:hover,
+        nav a:focus-visible {
+            color: #a78bfa;
+        }
+
+        a:focus-visible {
+            outline: 2px solid #a78bfa;
+            outline-offset: 4px;
+        }
+
+        section {
+            padding: 75px 10%;
         }
 
         .hero {
-            text-align: center;
-            padding: 80px 20px;
-            background: #0077b6;
-            color: white;
+            min-height: 65vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: linear-gradient(135deg, #15152c, #241342);
         }
 
-        .hero h2 {
-            font-size: 35px;
+        .hero h1 {
+            font-size: clamp(35px, 6vw, 60px);
             margin-bottom: 15px;
         }
 
-        .about, .projects {
-            background: white;
-            padding: 40px 20px;
-            margin: 20px auto;
-            max-width: 900px;
-            text-align: center;
-            border-radius: 10px;
+        .highlight {
+            color: #a78bfa;
         }
 
-        .project-card {
-            background: #f4f4f4;
-            padding: 20px;
-            margin: 15px;
+        .hero p {
+            max-width: 650px;
+            color: #c4c4d4;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 25px;
+            background: #8b5cf6;
+            color: white;
+            text-decoration: none;
             border-radius: 8px;
+            width: fit-content;
+        }
+
+        .btn:hover {
+            background: #6d28d9;
+        }
+
+        h2 {
+            color: #a78bfa;
+            margin-bottom: 25px;
+            font-size: 30px;
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #171727;
+            padding: 25px;
+            border: 1px solid #292942;
+            border-radius: 12px;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+        }
+
+        .card p {
+            color: #c4c4d4;
+        }
+
+        .contact a {
+            color: #a78bfa;
         }
 
         footer {
-            background: #14213d;
-            color: white;
             text-align: center;
-            padding: 20px;
+            padding: 25px;
+            background: #11111f;
+            color: #aaa;
         }
 
-        @media(max-width: 600px) {
-            .hero h2 {
-                font-size: 26px;
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
             }
 
-            nav a {
-                display: inline-block;
-                margin: 8px;
+            nav {
+                justify-content: center;
+                gap: 12px;
+            }
+
+            section {
+                padding: 55px 7%;
             }
         }
     </style>
@@ -88,45 +159,89 @@
 <body>
 
     <header>
-        <h1>My Portfolio</h1>
+        <div class="logo">MyPortfolio.</div>
+
+        <nav aria-label="Main navigation">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
     </header>
 
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-    </nav>
+    <main>
+        <section class="hero" id="home">
+            <h1>Hello, I'm <span class="highlight">Shubham Saini</span></h1>
+            <p>
+                A Computer Science Engineering student passionate about
+                web development, technology and building creative projects.
+            </p>
+            <a href="#projects" class="btn">Explore My Work</a>
+        </section>
 
-    <section class="hero" id="home">
-        <h2>Hello, Welcome to My Website!</h2>
-        <p>Learning Web Development and Building Projects.</p>
-    </section>
+        <section id="about">
+            <h2>About Me</h2>
+            <p>
+                I am a first-year Computer Science Engineering student.
+                I enjoy learning new technologies, solving programming
+                problems and developing websites. I am continuously
+                improving my skills through practical projects.
+            </p>
+        </section>
 
-    <section class="about" id="about">
-        <h2>About Me</h2>
-        <p>
-            I am a Computer Science student interested in
-            programming, web development and technology.
-        </p>
-    </section>
+        <section id="skills">
+            <h2>My Skills</h2>
+            <div class="card-container">
+                <article class="card">
+                    <h3>HTML5</h3>
+                    <p>Building structured and accessible web pages.</p>
+                </article>
 
-    <section class="projects" id="projects">
-        <h2>My Projects</h2>
+                <article class="card">
+                    <h3>CSS3</h3>
+                    <p>Creating responsive and attractive designs.</p>
+                </article>
 
-        <div class="project-card">
-            <h3>HTML and CSS Website</h3>
-            <p>A responsive website created using HTML5 and CSS3.</p>
-        </div>
+                <article class="card">
+                    <h3>C Programming</h3>
+                    <p>Practising logic building and problem solving.</p>
+                </article>
+            </div>
+        </section>
 
-        <div class="project-card">
-            <h3>Student Portal</h3>
-            <p>A student dashboard designed using Bootstrap.</p>
-        </div>
-    </section>
+        <section id="projects">
+            <h2>My Projects</h2>
+            <div class="card-container">
+                <article class="card">
+                    <h3>Personal Portfolio</h3>
+                    <p>A responsive portfolio website using HTML and CSS.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Student Table</h3>
+                    <p>A student information table created as a learning project.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Programming Practicals</h3>
+                    <p>A collection of C programming exercises and solutions.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="contact" id="contact">
+            <h2>Contact Me</h2>
+            <p>Interested in connecting or collaborating?</p>
+            <p>Email: <a href="mailto:shubham0483.becse26@chitkara.edu.in">Contact Me</a></p>
+            <p>GitHub: <a href="https://github.com/" target="_blank"
+                rel="noopener noreferrer">Visit GitHub</a></p>
+        </section>
+    </main>
 
     <footer>
-        <p>© 2026 My Portfolio | IWT Practical 22</p>
-    </footer>
+        <p>&copy; 2026 My Portfolio. All rights reserved.</p>
+ff    </footer>
 
 </body>
 </html>
